@@ -71,6 +71,8 @@ export default function WorkIndex({
         <div className="shell grid gap-[clamp(4rem,9vw,9rem)] md:grid-cols-12 md:gap-x-8">
           {items.map((project, i) => {
             const c = composition[i % composition.length];
+            // Screenshots keep their browser proportions; only the widths vary.
+            const aspect = category === "web" ? "16 / 10" : c.aspect;
 
             return (
               <Reveal
@@ -85,7 +87,7 @@ export default function WorkIndex({
                   <Plate
                     src={project.thumbnail}
                     alt={project.title}
-                    aspect={c.aspect}
+                    aspect={aspect}
                     label={project.title}
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />

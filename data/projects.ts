@@ -325,28 +325,78 @@ export const projects: Project[] = [
     featured: false,
   },
 
-  /* --------------------------------------------------------- WEB & CREATIVE
-     Nothing here yet, so these disciplines present themselves without fake
-     entries. Copy the template below into this array to add a case study —
-     it will appear on the homepage and get its own page automatically.
+  /* ------------------------------------------------------------------ WEB */
+  {
+    slug: "peters-adonu",
+    title: "Peters Adonu",
+    category: "web",
+    year: "—",
+    client: "Dr. Peters Ikechukwu Adonu",
+    description:
+      "A personal brand site for a lawyer, entrepreneur and pastor.",
+    overview:
+      "Dr. Peters Ikechukwu Adonu leads Peters Ike Adonu & Co (Zion's Chamber), runs Trinity Pharmacare, and serves as a pastor. The site had to hold three careers in one place without any of them crowding the others — so it opens on the person, then lets each strand of work be read on its own terms alongside his writing, press and public appearances.",
+    // TODO(victor): your role and 2-3 bullets of what you did. Both blocks
+    // stay hidden until they are filled in, so nothing half-written ships.
+    services: ["Web Design", "Personal Brand"],
+    thumbnail: "/images/web/peters-adonu-01.jpg",
+    images: ["/images/web/peters-adonu-01.jpg", "/images/web/peters-adonu-02.jpg"],
+    liveUrl: "https://petersadonu.com",
+    featured: true,
+  },
+  {
+    slug: "tomi-law-office",
+    title: "Tomi Law Office",
+    category: "web",
+    year: "—",
+    client: "Tomi Law Office",
+    description:
+      "A website for a Saskatchewan law firm, built in Next.js.",
+    overview:
+      "A full site for a Canadian law practice: the firm's story, its people, six practice areas and a legal insights section it can keep adding to. The brief was credibility without stiffness — a firm that reads as established and approachable at the same time.",
+    // TODO(victor): your role and 2-3 bullets of what you did.
+    services: ["Web Design", "Web Development"],
+    tools: ["Next.js", "React", "Tailwind CSS"],
+    thumbnail: "/images/web/tomi-law-01.jpg",
+    images: ["/images/web/tomi-law-01.jpg", "/images/web/tomi-law-02.jpg"],
+    liveUrl: "https://tomilawoffice1.vercel.app/",
+    featured: true,
+  },
 
-     {
-       slug: "acme-site",
-       title: "Acme",
-       category: "web",              // or "creative-direction"
-       year: "2025",
-       client: "Acme Ltd",
-       description: "One line for the index row.",
-       overview: "The problem, the idea, the outcome.",
-       role: "Creative Director & Developer",
-       whatIDid: ["Art direction", "Design system", "Build"],
-       services: ["Web Design", "Development"],
-       tools: ["Next.js", "Figma"],
-       thumbnail: "/images/acme/cover.jpg",
-       images: ["/images/acme/01.jpg", "/images/acme/02.jpg"],
-       liveUrl: "https://acme.com",
-       featured: true,
-     },
+  /*
+     E4 Healthcare — held back on purpose.
+
+     e4healthcare.info is not serving the site: the domain resolves to a
+     cPanel "Default Web Site Page", and its SSL certificate expired on
+     8 July 2025. Anyone clicking through would get a browser security warning
+     and then a hosting error page. There is no Wayback snapshot to fall back
+     on either.
+
+     Restore the hosting (or send screenshots) and uncomment this — nothing
+     else needs changing.
+
+  {
+    slug: "e4-healthcare",
+    title: "E4 Healthcare",
+    category: "web",
+    year: "—",
+    client: "E4 Healthcare",
+    description: "Add a short line about this project.",
+    overview: "Add the project overview here.",
+    role: "Add your role",
+    whatIDid: ["Add a responsibility"],
+    services: ["Web Design"],
+    thumbnail: "/images/web/e4-healthcare-01.jpg",
+    images: [],
+    liveUrl: "https://e4healthcare.info",
+    featured: true,
+  },
+  */
+
+  /* ------------------------------------------------------- CREATIVE DIRECTION
+     Nothing here yet. Copy the shape of a web entry above to add one — set
+     `category: "creative-direction"` and it appears on the homepage and gets
+     its own page automatically.
      ---------------------------------------------------------------------- */
 ];
 

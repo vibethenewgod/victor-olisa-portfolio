@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 /* Web and creative direction flip their composition so the eye keeps moving. */
 const layout: Record<ProjectCategory, { flip: boolean; aspect: string }> = {
   videography: { flip: false, aspect: "16 / 9" },
-  web: { flip: true, aspect: "4 / 3" },
+  web: { flip: true, aspect: "16 / 10" },
   "creative-direction": { flip: false, aspect: "3 / 2" },
 };
 

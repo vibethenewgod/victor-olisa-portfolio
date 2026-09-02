@@ -27,15 +27,13 @@ export default function CaseStudy({
         eyebrow={meta.title}
         title={project.title}
         intro={project.description}
+        /* Rows with nothing behind them are dropped rather than shown as a dash. */
         meta={[
           { label: "Year", value: project.year },
-          { label: "Role", value: project.role ?? "—" },
-          {
-            label: "Services",
-            value: project.services?.join(", ") ?? "—",
-          },
-          { label: "Client", value: project.client ?? "—" },
-        ]}
+          { label: "Role", value: project.role ?? "" },
+          { label: "Services", value: project.services?.join(", ") ?? "" },
+          { label: "Client", value: project.client ?? "" },
+        ].filter((m) => m.value && m.value !== "—")}
         back={{ href: meta.href, label: meta.title }}
       />
 
@@ -45,10 +43,12 @@ export default function CaseStudy({
           <div className="md:col-span-3">
             <Reveal>
               <div className="flex flex-col gap-8 md:sticky md:top-28">
-                <div>
-                  <p className="label text-muted">My role</p>
-                  <p className="text-micro mt-3">{project.role ?? "—"}</p>
-                </div>
+                {project.role && (
+                  <div>
+                    <p className="label text-muted">My role</p>
+                    <p className="text-micro mt-3">{project.role}</p>
+                  </div>
+                )}
                 {project.tools && project.tools.length > 0 && (
                   <div>
                     <p className="label text-muted">Tools & technologies</p>
@@ -61,10 +61,25 @@ export default function CaseStudy({
                     </ul>
                   </div>
                 )}
-                <div>
-                  <p className="label text-muted">Year</p>
-                  <p className="text-micro mt-3 tabular-nums">{project.year}</p>
-                </div>
+                {/* Services stand in for tools until the stack is confirmed. */}
+                {!project.tools?.length && project.services?.length ? (
+                  <div>
+                    <p className="label text-muted">Services</p>
+                    <ul className="mt-3 flex flex-col gap-1">
+                      {project.services.map((t, i) => (
+                        <li key={`${t}-${i}`} className="text-micro">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {project.year && project.year !== "—" && (
+                  <div>
+                    <p className="label text-muted">Year</p>
+                    <p className="text-micro mt-3 tabular-nums">{project.year}</p>
+                  </div>
+                )}
               </div>
             </Reveal>
           </div>
