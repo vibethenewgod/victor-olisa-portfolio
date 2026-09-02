@@ -41,7 +41,12 @@ export default function SmoothScroll() {
       if (!target) return;
       e.preventDefault();
       lenis.scrollTo(target as HTMLElement, { offset: -8, duration: 1.4 });
-      history.replaceState(null, "", hash);
+      // Returning to the top shouldn't leave "#top" on a link someone shares.
+      if (hash === "#top") {
+        history.replaceState(null, "", location.pathname + location.search);
+      } else {
+        history.replaceState(null, "", hash);
+      }
     };
 
     document.addEventListener("click", onClick);

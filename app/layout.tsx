@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Cursor from "@/components/layout/Cursor";
+import BackToTop from "@/components/layout/BackToTop";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -68,6 +69,7 @@ export default function RootLayout({
         </a>
         <Navbar />
         <main id="main">{children}</main>
+        <BackToTop />
         <Footer />
       </body>
     </html>

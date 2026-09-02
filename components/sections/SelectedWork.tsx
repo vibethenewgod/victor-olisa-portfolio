@@ -4,6 +4,7 @@ import { sectionIndex } from "@/data/sections";
 import Reveal from "@/components/ui/Reveal";
 import TextReveal from "@/components/ui/TextReveal";
 import Plate from "@/components/ui/Plate";
+import DirectionPlate from "@/components/ui/DirectionPlate";
 import ArrowLink from "@/components/ui/ArrowLink";
 import FilmWall from "@/components/ui/FilmWall";
 import {
@@ -56,7 +57,9 @@ function BlockHead({
  */
 function FilmBlock() {
   const meta = categories.videography;
-  const films = featuredBy("videography");
+  // Six on tablet and desktop, four on a phone. Change which six by
+  // moving `featured` in data/projects.ts.
+  const films = featuredBy("videography").slice(0, 6);
   const total = byCategory("videography").length;
 
   return (
@@ -81,17 +84,14 @@ function FilmBlock() {
       </div>
 
       <Reveal y={40}>
-        <FilmWall films={films} />
+        <FilmWall films={films} variant="showcase" mobileLimit={4} />
       </Reveal>
 
       <Reveal>
-        <div className="mt-[clamp(3rem,6vw,5rem)] flex flex-wrap items-baseline justify-between gap-6">
+        <div className="mt-[clamp(3rem,6vw,5rem)]">
           <ArrowLink href={meta.href} size="lg">
             View all {total} films
           </ArrowLink>
-          <span className="label text-muted">
-            Showing {films.length} of {total}
-          </span>
         </div>
       </Reveal>
     </article>
@@ -108,8 +108,13 @@ function WorkBlock({ category }: { category: Exclude<ProjectCategory, "videograp
   // With no case studies published yet, the discipline still gets to state
   // itself — it just points at a conversation instead of an empty index.
   const hasWork = items.length > 0;
-  const href = hasWork ? meta.href : "/#contact";
-  const cta = hasWork ? meta.cta : "Available on request";
+  const argued = category === "creative-direction"; // its page argues the discipline
+  const href = hasWork || argued ? meta.href : "/#contact";
+  const cta = hasWork
+    ? meta.cta
+    : argued
+      ? "Read the approach"
+      : "Available on request";
 
   return (
     <Link
@@ -164,13 +169,17 @@ function WorkBlock({ category }: { category: Exclude<ProjectCategory, "videograp
             delay={0.08}
             y={40}
           >
-            <Plate
-              src={cover}
-              alt={`${meta.title} preview`}
-              aspect={aspect}
-              label={meta.title}
-              sizes="(max-width: 768px) 100vw, 58vw"
-            />
+            {argued && !cover ? (
+              <DirectionPlate aspect={aspect} />
+            ) : (
+              <Plate
+                src={cover}
+                alt={`${meta.title} preview`}
+                aspect={aspect}
+                label={meta.title}
+                sizes="(max-width: 768px) 100vw, 58vw"
+              />
+            )}
           </Reveal>
         </div>
       </article>

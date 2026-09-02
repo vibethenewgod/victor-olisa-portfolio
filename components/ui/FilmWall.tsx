@@ -137,10 +137,22 @@ export default function FilmWall({
   className,
   /** Offsets alternate columns so the wall reads as a strip, not a table. */
   stagger = true,
+  /**
+   * "archive" packs five across for browsing everything.
+   * "showcase" runs six across in a single row — a curated strip, not a grid.
+   */
+  variant = "archive",
+  /**
+   * How many tiles survive on phones. The rest are hidden rather than dropped,
+   * so the markup stays the same at every size.
+   */
+  mobileLimit,
 }: {
   films: Project[];
   className?: string;
   stagger?: boolean;
+  variant?: "archive" | "showcase";
+  mobileLimit?: number;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const reduced = useReducedMotion();
@@ -172,7 +184,8 @@ export default function FilmWall({
       <div
         className={cn(
           "grid grid-cols-2 gap-x-[clamp(0.75rem,1.6vw,1.5rem)] gap-y-[clamp(2rem,4vw,3.5rem)]",
-          "md:grid-cols-3 lg:grid-cols-5",
+          "md:grid-cols-3",
+          variant === "showcase" ? "lg:grid-cols-6" : "lg:grid-cols-5",
           className
         )}
       >
@@ -180,8 +193,12 @@ export default function FilmWall({
           <div
             key={film.slug}
             className={cn(
+              stagger && "md:max-lg:[&:nth-child(3n+2)]:translate-y-8",
               stagger &&
-                "md:max-lg:[&:nth-child(3n+2)]:translate-y-8 lg:[&:nth-child(5n+2)]:translate-y-10 lg:[&:nth-child(5n+4)]:translate-y-10"
+                (variant === "showcase"
+                  ? "lg:[&:nth-child(2n)]:translate-y-10"
+                  : "lg:[&:nth-child(5n+2)]:translate-y-10 lg:[&:nth-child(5n+4)]:translate-y-10"),
+              mobileLimit !== undefined && i >= mobileLimit && "hidden md:block"
             )}
           >
             <FilmTile film={film} index={i} onOpen={() => setOpen(i)} />
