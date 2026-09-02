@@ -131,48 +131,37 @@ The Lab and Notes are currently **off**. Turn either back on by setting
 
 ---
 
+---
+
 ## Videography
 
-The 18 vertical films are wired up in `data/projects.ts`, in this order: real
-estate 01–03, vlog 01–02, then the rest. Change the order by moving entries in
-that file — the page numbers them from the top.
+Two views of the same set of films:
 
-Nothing is downloaded until a card scrolls near the viewport, and then only
-enough to paint a poster frame. The poster is a real frame of the video itself
-(1.5s in), so there are no separate thumbnail files to manage. If a clip opens
-on a transition and the frame looks odd, set `posterAt` on that entry:
+- **Homepage** — the ten marked `featured: true` in `data/projects.ts`, shown as
+  a staggered wall. Change which ten by moving the flag; the order on the page
+  is the order in the file.
+- **`/work/videography`** — the full archive, filterable by series.
 
-```ts
-video: { provider: "file", id: "/videos/vlog-01.mp4", aspect: "9 / 16", posterAt: 4 },
+Each tile shows a still. Hovering starts the real clip, muted, in place, so the
+work itself becomes the hover state. Clicking opens it full height with sound,
+and the arrow keys move between films.
+
+Nothing costly loads up front: tiles paint from a JPEG, and no video is fetched
+until a pointer actually lands on one.
+
+### Posters
+
+`scripts/posters.mjs` grabs a frame from every film and writes it to
+`public/images/films/`. These **are** committed — they are small, and the tiles
+depend on them.
+
+```bash
+npm run dev                                   # in another terminal
+node scripts/posters.mjs                      # frame at 1.5s
+AT=4 ONLY=vlog-01 node scripts/posters.mjs    # retake one, later frame
 ```
 
-### Getting the videos onto the live site
-
-**The `.mp4` files are deliberately not committed.** They are 863MB of
-camera-quality exports — 30–80MB each. Committing them would bake that into the
-repo's history permanently, and GitHub warns above 50MB per file.
-
-They also aren't web-ready as they stand. At ~3.5 Mbps, six visible cards pull
-roughly 12MB just to show their posters. Pick one:
-
-1. **Compress them** (best if you want to keep them self-hosted). With ffmpeg
-   installed (`brew install ffmpeg`), roughly 8–10x smaller with no visible loss:
-
-   ```bash
-   for f in public/videos/*.mp4; do
-     ffmpeg -i "$f" -vf scale=1080:-2 -c:v libx264 -crf 26 -preset slow \
-       -c:a aac -b:a 128k -movflags +faststart "${f%.mp4}-web.mp4"
-   done
-   ```
-
-   Then drop `public/videos/*.mp4` from `.gitignore` and commit the `-web` files.
-
-2. **Host them elsewhere** — Vimeo, YouTube, Cloudflare Stream or Mux — and
-   switch each entry over. The player already supports it:
-
-   ```ts
-   video: { provider: "vimeo", id: "123456789", aspect: "9 / 16" },
-   ```
+Needs puppeteer (`npm i -D puppeteer`). Re-run after adding footage.
 
 ### `scripts/faststart.py`
 
@@ -185,5 +174,32 @@ It took metadata loading on these files from "download 34MB" to 24ms.
 python3 scripts/faststart.py <folder> --out public/videos --rename
 ```
 
-Run it on any new footage before adding it. (ffmpeg's `-movflags +faststart`
-does the same thing, which is why it is in the compression command above.)
+Run it on any new footage before adding it.
+
+### Getting the videos onto the live site
+
+**The `.mp4` files are deliberately not committed.** They are 863MB of
+camera-quality exports — 30–80MB each. Committing them would bake that into the
+repo history permanently, and GitHub warns above 50MB per file.
+
+The posters mean the page looks right regardless, but hover previews and
+playback need the files. Pick one:
+
+1. **Compress them**, if you want to keep them self-hosted. With ffmpeg
+   (`brew install ffmpeg`), roughly 8-10x smaller with no visible loss:
+
+   ```bash
+   for f in public/videos/*.mp4; do
+     ffmpeg -i "$f" -vf scale=1080:-2 -c:v libx264 -crf 26 -preset slow \
+       -c:a aac -b:a 128k -movflags +faststart "${f%.mp4}-web.mp4"
+   done
+   ```
+
+   Then drop `public/videos/*.mp4` from `.gitignore` and commit the `-web` files.
+
+2. **Host them elsewhere** — Vimeo, YouTube, Cloudflare Stream or Mux — and
+   switch each entry over:
+
+   ```ts
+   video: { provider: "vimeo", id: "123456789", aspect: "9 / 16" },
+   ```
