@@ -20,6 +20,11 @@ export interface ProjectVideo {
   poster?: string;
   /** CSS aspect-ratio, e.g. "16 / 9" or "9 / 16". */
   aspect?: string;
+  /**
+   * Which second of a self-hosted file to freeze on as the poster frame.
+   * Raise it for a clip that opens on a transition. Defaults to 1.5.
+   */
+  posterAt?: number;
 }
 
 export interface Project {
@@ -28,6 +33,8 @@ export interface Project {
   category: ProjectCategory;
   /** Leave as "—" until confirmed. Never guess. */
   year: string;
+  /** Run time, m:ss. Read off the file, not estimated. */
+  duration?: string;
   client?: string;
   /** One line, used on index rows. */
   description: string;
@@ -93,58 +100,190 @@ export const categories: Record<
 };
 
 export const projects: Project[] = [
-  /* ---------------------------------------------------------------- VIDEO */
+  /* ----------------------------------------------------------------- VIDEO
+     Vertical films, in the order Victor set: real estate 01-03, then the two
+     vlogs, then the rest. Durations are read from the files. Titles, years
+     and descriptions are placeholders — replace them as they're confirmed.
+     ---------------------------------------------------------------------- */
   {
-    slug: "video-01",
-    title: "Untitled Film",
+    slug: "real-estate-01",
+    title: "Real Estate 01",
     category: "videography",
     year: "—",
-    description: "Add a short line about this piece.",
-    services: ["Direction", "Camera", "Editing"],
-    video: { provider: "youtube", id: "", aspect: "16 / 9" },
+    description: "",
+    duration: "1:21",
+    video: { provider: "file", id: "/videos/real-estate-01.mp4", aspect: "9 / 16" },
     featured: true,
-    placeholder: true,
   },
   {
-    slug: "video-02",
-    title: "Untitled Film",
+    slug: "real-estate-02",
+    title: "Real Estate 02",
     category: "videography",
     year: "—",
-    description: "Add a short line about this piece.",
-    services: ["Direction", "Scriptwriting"],
-    video: { provider: "youtube", id: "", aspect: "16 / 9" },
+    description: "",
+    duration: "1:27",
+    video: { provider: "file", id: "/videos/real-estate-02.mp4", aspect: "9 / 16" },
     featured: true,
-    placeholder: true,
   },
   {
-    slug: "video-03",
-    title: "Untitled Film",
+    slug: "real-estate-03",
+    title: "Real Estate 03",
     category: "videography",
     year: "—",
-    description: "Add a short line about this piece.",
-    services: ["Camera", "Drone Flight"],
-    video: { provider: "youtube", id: "", aspect: "9 / 16" },
-    placeholder: true,
+    description: "",
+    duration: "1:30",
+    video: { provider: "file", id: "/videos/real-estate-03.mp4", aspect: "9 / 16" },
+    featured: true,
   },
   {
-    slug: "video-04",
-    title: "Untitled Film",
+    slug: "vlog-01",
+    title: "Vlog 01",
     category: "videography",
     year: "—",
-    description: "Add a short line about this piece.",
-    services: ["Direction"],
-    video: { provider: "youtube", id: "", aspect: "9 / 16" },
-    placeholder: true,
+    description: "",
+    duration: "1:51",
+    video: { provider: "file", id: "/videos/vlog-01.mp4", aspect: "9 / 16" },
+    featured: true,
   },
   {
-    slug: "video-05",
-    title: "Untitled Film",
+    slug: "vlog-02",
+    title: "Vlog 02",
     category: "videography",
     year: "—",
-    description: "Add a short line about this piece.",
-    services: ["Editing"],
-    video: { provider: "youtube", id: "", aspect: "16 / 9" },
-    placeholder: true,
+    description: "",
+    duration: "1:33",
+    video: { provider: "file", id: "/videos/vlog-02.mp4", aspect: "9 / 16" },
+    featured: true,
+  },
+  {
+    slug: "real-estate-04",
+    title: "Real Estate 04",
+    category: "videography",
+    year: "—",
+    description: "",
+    duration: "1:30",
+    video: { provider: "file", id: "/videos/real-estate-04.mp4", aspect: "9 / 16" },
+    featured: false,
+  },
+  {
+    slug: "real-estate-05",
+    title: "Real Estate 05",
+    category: "videography",
+    year: "—",
+    description: "",
+    duration: "1:17",
+    video: { provider: "file", id: "/videos/real-estate-05.mp4", aspect: "9 / 16" },
+    featured: false,
+  },
+  {
+    slug: "real-estate-06",
+    title: "Real Estate 06",
+    category: "videography",
+    year: "—",
+    description: "",
+    duration: "1:30",
+    video: { provider: "file", id: "/videos/real-estate-06.mp4", aspect: "9 / 16" },
+    featured: false,
+  },
+  {
+    slug: "real-estate-07",
+    title: "Real Estate 07",
+    category: "videography",
+    year: "—",
+    description: "",
+    duration: "1:30",
+    video: { provider: "file", id: "/videos/real-estate-07.mp4", aspect: "9 / 16" },
+    featured: false,
+  },
+  {
+    slug: "real-estate-08",
+    title: "Real Estate 08",
+    category: "videography",
+    year: "—",
+    description: "",
+    duration: "2:00",
+    video: { provider: "file", id: "/videos/real-estate-08.mp4", aspect: "9 / 16" },
+    featured: false,
+  },
+  {
+    slug: "real-estate-09",
+    title: "Real Estate 09",
+    category: "videography",
+    year: "—",
+    description: "",
+    duration: "1:30",
+    video: { provider: "file", id: "/videos/real-estate-09.mp4", aspect: "9 / 16" },
+    featured: false,
+  },
+  {
+    slug: "real-estate-10",
+    title: "Real Estate 10",
+    category: "videography",
+    year: "—",
+    description: "",
+    duration: "1:30",
+    video: { provider: "file", id: "/videos/real-estate-10.mp4", aspect: "9 / 16" },
+    featured: false,
+  },
+  {
+    slug: "real-estate-11",
+    title: "Real Estate 11",
+    category: "videography",
+    year: "—",
+    description: "",
+    duration: "1:26",
+    video: { provider: "file", id: "/videos/real-estate-11.mp4", aspect: "9 / 16" },
+    featured: false,
+  },
+  {
+    slug: "real-estate-12",
+    title: "Real Estate 12",
+    category: "videography",
+    year: "—",
+    description: "",
+    duration: "1:05",
+    video: { provider: "file", id: "/videos/real-estate-12.mp4", aspect: "9 / 16" },
+    featured: false,
+  },
+  {
+    slug: "real-estate-13",
+    title: "Real Estate 13",
+    category: "videography",
+    year: "—",
+    description: "",
+    duration: "1:30",
+    video: { provider: "file", id: "/videos/real-estate-13.mp4", aspect: "9 / 16" },
+    featured: false,
+  },
+  {
+    slug: "real-estate-14",
+    title: "Real Estate 14",
+    category: "videography",
+    year: "—",
+    description: "",
+    duration: "2:14",
+    video: { provider: "file", id: "/videos/real-estate-14.mp4", aspect: "9 / 16" },
+    featured: false,
+  },
+  {
+    slug: "real-estate-15",
+    title: "Real Estate 15",
+    category: "videography",
+    year: "—",
+    description: "",
+    duration: "1:02",
+    video: { provider: "file", id: "/videos/real-estate-15.mp4", aspect: "9 / 16" },
+    featured: false,
+  },
+  {
+    slug: "vlog-03",
+    title: "Vlog 03",
+    category: "videography",
+    year: "—",
+    description: "",
+    duration: "1:30",
+    video: { provider: "file", id: "/videos/vlog-03.mp4", aspect: "9 / 16" },
+    featured: false,
   },
 
   /* ------------------------------------------------------------------ WEB */

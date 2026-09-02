@@ -5,3 +5,8 @@ out
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
+
+# Source footage — 863MB of camera-quality exports. Kept out of git history on
+# purpose: see README "Getting the videos onto the live site" for the options.
+public/videos/*.mp4
+public/videos/USE MEDIA FOR VIDEOGRAPHY /

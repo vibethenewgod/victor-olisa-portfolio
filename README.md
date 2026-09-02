@@ -128,3 +128,62 @@ URLs while their section is off, so nothing half-finished is reachable.
 The Lab and Notes are currently **off**. Turn either back on by setting
 `enabled: true` — the content already waiting in `data/lab.ts` and
 `data/notes.ts` will appear.
+
+---
+
+## Videography
+
+The 18 vertical films are wired up in `data/projects.ts`, in this order: real
+estate 01–03, vlog 01–02, then the rest. Change the order by moving entries in
+that file — the page numbers them from the top.
+
+Nothing is downloaded until a card scrolls near the viewport, and then only
+enough to paint a poster frame. The poster is a real frame of the video itself
+(1.5s in), so there are no separate thumbnail files to manage. If a clip opens
+on a transition and the frame looks odd, set `posterAt` on that entry:
+
+```ts
+video: { provider: "file", id: "/videos/vlog-01.mp4", aspect: "9 / 16", posterAt: 4 },
+```
+
+### Getting the videos onto the live site
+
+**The `.mp4` files are deliberately not committed.** They are 863MB of
+camera-quality exports — 30–80MB each. Committing them would bake that into the
+repo's history permanently, and GitHub warns above 50MB per file.
+
+They also aren't web-ready as they stand. At ~3.5 Mbps, six visible cards pull
+roughly 12MB just to show their posters. Pick one:
+
+1. **Compress them** (best if you want to keep them self-hosted). With ffmpeg
+   installed (`brew install ffmpeg`), roughly 8–10x smaller with no visible loss:
+
+   ```bash
+   for f in public/videos/*.mp4; do
+     ffmpeg -i "$f" -vf scale=1080:-2 -c:v libx264 -crf 26 -preset slow \
+       -c:a aac -b:a 128k -movflags +faststart "${f%.mp4}-web.mp4"
+   done
+   ```
+
+   Then drop `public/videos/*.mp4` from `.gitignore` and commit the `-web` files.
+
+2. **Host them elsewhere** — Vimeo, YouTube, Cloudflare Stream or Mux — and
+   switch each entry over. The player already supports it:
+
+   ```ts
+   video: { provider: "vimeo", id: "123456789", aspect: "9 / 16" },
+   ```
+
+### `scripts/faststart.py`
+
+Camera exports put the `moov` atom (the index) at the *end* of the file, so a
+browser has to download the whole clip before it can play or seek. This script
+moves it to the front — a byte-level remux, no re-encoding, no quality loss.
+It took metadata loading on these files from "download 34MB" to 24ms.
+
+```bash
+python3 scripts/faststart.py <folder> --out public/videos --rename
+```
+
+Run it on any new footage before adding it. (ffmpeg's `-movflags +faststart`
+does the same thing, which is why it is in the compression command above.)

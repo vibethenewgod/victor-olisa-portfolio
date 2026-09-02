@@ -17,13 +17,11 @@ export const experience: ExperienceItem[] = [
     role: "Creative Director",
     company: "Poly Property Limited",
     date: "2024 — Present",
-    description: "Add a line or two on what you own here.",
   },
   {
-    role: "Add your role",
+    // Confirm the exact title.
+    role: "Assistant Creative Director",
     company: "WADN Africa — We Are Design Nation Africa",
     date: "2023 — 2024",
-    description: "Add a line or two on what you owned here.",
-    placeholder: true,
   },
 ];

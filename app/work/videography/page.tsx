@@ -5,7 +5,6 @@ import Reveal from "@/components/ui/Reveal";
 import VideoFrame from "@/components/ui/VideoFrame";
 import ArrowLink from "@/components/ui/ArrowLink";
 import { byCategory, categories } from "@/data/projects";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Videography",
@@ -15,6 +14,7 @@ export const metadata: Metadata = {
 export default function VideographyPage() {
   const films = byCategory("videography");
   const meta = categories.videography;
+  const needsTitles = films.some((f) => /^(Real Estate|Vlog) \d+$/.test(f.title));
 
   return (
     <>
@@ -22,102 +22,78 @@ export default function VideographyPage() {
         index={meta.index}
         eyebrow="Selected Work"
         title="Videography"
-        intro="Selected moving image work — direction, camera and edit. Each film sits on its own, at the size it was meant to be seen."
+        intro="Vertical films — shot, directed and cut for the feed. Press play on any of them; nothing loads until you do."
         meta={[
           { label: "Discipline", value: "Moving image" },
           { label: "Films", value: String(films.length) },
-          { label: "Formats", value: "Landscape & vertical" },
-          { label: "Status", value: "Adding work" },
+          { label: "Format", value: "Vertical 9:16" },
+          { label: "Covering", value: meta.services.join(", ") },
         ]}
         back={{ href: "/#work", label: "All work" }}
       />
 
-      <section className="canvas-ink bg-bg pb-section pt-[clamp(3rem,7vw,6rem)] text-fg">
-        <div className="shell flex flex-col gap-[clamp(5rem,12vw,12rem)]">
-          {films.map((film, i) => {
-            const vertical = film.video?.aspect === "9 / 16";
+      <section className="canvas-ink bg-bg pb-section pt-[clamp(2rem,5vw,4rem)] text-fg">
+        <div className="shell">
+          <Reveal>
+            <div className="hairline" />
+          </Reveal>
 
-            return (
-              <article key={film.slug} id={film.slug}>
-                {/* Title bar */}
-                <Reveal>
-                  <div className="hairline" />
-                  <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 py-5 sm:gap-x-10">
-                    <span className="label text-muted tabular-nums">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h2
-                      className={cn(
-                        "display text-h3",
-                        film.placeholder && "text-muted"
-                      )}
-                    >
-                      {film.title}
-                    </h2>
-                    <span className="label ml-auto text-muted tabular-nums">
-                      {film.year}
-                    </span>
-                  </div>
-                </Reveal>
-
-                {/* Frame */}
-                <Reveal y={40} delay={0.05}>
-                  <div
-                    className={cn(
-                      vertical &&
-                        "mx-auto w-full max-w-[min(26rem,80vw)] sm:max-w-[22rem]"
-                    )}
-                  >
+          {/*
+           * A uniform, numbered grid. Vertical work reads best at a consistent
+           * size — the order carries the emphasis, not the scale.
+           */}
+          <ol className="mt-[clamp(2.5rem,5vw,4rem)] grid grid-cols-1 gap-x-[clamp(1rem,2.5vw,2.5rem)] gap-y-[clamp(2.5rem,5vw,4.5rem)] sm:grid-cols-2 lg:grid-cols-3">
+            {films.map((film, i) => (
+              <li key={film.slug} id={film.slug}>
+                <Reveal delay={(i % 3) * 0.06} y={34}>
+                  <article>
                     <VideoFrame
                       video={film.video}
                       title={film.title}
-                      label={vertical ? "Vertical film" : "Film"}
+                      label="Film"
                     />
-                  </div>
+
+                    <div className="mt-4 flex items-baseline justify-between gap-4">
+                      <div className="flex min-w-0 items-baseline gap-4">
+                        <span className="label shrink-0 text-muted tabular-nums">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <h2 className="text-body-lg truncate">{film.title}</h2>
+                      </div>
+                      <span className="label shrink-0 text-muted tabular-nums">
+                        {film.duration ?? film.year}
+                      </span>
+                    </div>
+
+                    {film.description ? (
+                      <p className="text-micro mt-2 max-w-[38ch] pl-[calc(2ch+1rem)] text-muted">
+                        {film.description}
+                      </p>
+                    ) : null}
+
+                    {film.externalUrl ? (
+                      <div className="mt-3 pl-[calc(2ch+1rem)]">
+                        <ArrowLink href={film.externalUrl} external>
+                          Watch
+                        </ArrowLink>
+                      </div>
+                    ) : null}
+                  </article>
                 </Reveal>
+              </li>
+            ))}
+          </ol>
 
-                {/* Caption */}
-                <div className="mt-8 grid gap-6 md:grid-cols-12 md:gap-8">
-                  <Reveal className="md:col-span-5" delay={0.08}>
-                    <p className="text-body-lg max-w-[40ch] text-muted">
-                      {film.description}
-                    </p>
-                  </Reveal>
-
-                  <Reveal className="md:col-span-3 md:col-start-7" delay={0.1}>
-                    <p className="label text-muted">Role</p>
-                    <ul className="mt-3 flex flex-col gap-1">
-                      {(film.services ?? []).map((s, si) => (
-                        <li key={`${s}-${si}`} className="text-micro">
-                          {s}
-                        </li>
-                      ))}
-                    </ul>
-                  </Reveal>
-
-                  {film.externalUrl && (
-                    <Reveal className="md:col-span-2 md:col-start-11" delay={0.12}>
-                      <ArrowLink href={film.externalUrl} external>
-                        Watch
-                      </ArrowLink>
-                    </Reveal>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {films.some((f) => f.placeholder) && (
-          <div className="shell mt-[clamp(3rem,6vw,5rem)]">
+          {needsTitles && (
             <Reveal>
-              <p className="label text-muted">
-                Add films in <span className="text-fg">data/projects.ts</span> —
-                set a YouTube or Vimeo id and the frame goes live.
+              <p className="label mt-[clamp(2.5rem,5vw,4rem)] text-muted">
+                Titles, years and descriptions live in{" "}
+                <span className="text-fg">data/projects.ts</span> — the order
+                above is the order in that file.
               </p>
             </Reveal>
-          </div>
-        )}
+          )}
+        </div>
       </section>
 
       <NextUp label="Next" title="Web Design" href="/work/web" />
