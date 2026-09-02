@@ -139,23 +139,16 @@ export default function CaseStudy({
           ) : (
             <>
               <Reveal y={40}>
-                <Plate aspect="16 / 9" label="Add a visual" sizes="100vw" />
+                <Plate aspect="16 / 9" label="Visual" sizes="100vw" />
               </Reveal>
               <div className="grid gap-[clamp(1.5rem,3vw,3rem)] md:grid-cols-2">
                 <Reveal y={40} delay={0.05}>
-                  <Plate aspect="4 / 3" label="Add a visual" sizes="50vw" />
+                  <Plate aspect="4 / 3" label="Visual" sizes="50vw" />
                 </Reveal>
                 <Reveal y={40} delay={0.1}>
-                  <Plate aspect="4 / 3" label="Add a visual" sizes="50vw" />
+                  <Plate aspect="4 / 3" label="Visual" sizes="50vw" />
                 </Reveal>
               </div>
-              <Reveal>
-                <p className="label mt-2 text-muted">
-                  Drop files in <span className="text-fg">/public/images</span>{" "}
-                  and list them under <span className="text-fg">images</span> in{" "}
-                  <span className="text-fg">data/projects.ts</span>
-                </p>
-              </Reveal>
             </>
           )}
         </div>

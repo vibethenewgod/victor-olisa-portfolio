@@ -6,7 +6,7 @@ out
 *.tsbuildinfo
 next-env.d.ts
 
-# Source footage — 863MB of camera-quality exports. Kept out of git history on
-# purpose: see README "Getting the videos onto the live site" for the options.
-public/videos/*.mp4
+# The camera-quality source exports (863MB). The compressed, web-ready films in
+# public/videos are committed; these masters are not.
 public/videos/USE MEDIA FOR VIDEOGRAPHY /
+public/videos/web/

@@ -38,13 +38,6 @@ export default function LabPage() {
         <div className="shell">
           <LabGrid />
 
-          {lab.some((e) => e.placeholder) && (
-            <Reveal>
-              <p className="label mt-8 text-muted">
-                Add experiments in <span className="text-fg">data/lab.ts</span>
-              </p>
-            </Reveal>
-          )}
         </div>
       </section>
 

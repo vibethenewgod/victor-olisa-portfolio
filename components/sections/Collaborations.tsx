@@ -97,15 +97,6 @@ export default function Collaborations() {
           })}
         </ul>
 
-        {/* Self-removing hint: disappears as soon as real entries replace the shells. */}
-        {collaborations.some((c) => c.placeholder) && (
-          <Reveal>
-            <p className="label mt-8 text-muted">
-              Add real organisations in{" "}
-              <span className="text-fg">data/collaborations.ts</span>
-            </p>
-          </Reveal>
-        )}
       </div>
     </Section>
   );

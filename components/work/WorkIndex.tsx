@@ -3,6 +3,7 @@ import PageHero from "@/components/work/PageHero";
 import NextUp from "@/components/work/NextUp";
 import Reveal from "@/components/ui/Reveal";
 import Plate from "@/components/ui/Plate";
+import ArrowLink from "@/components/ui/ArrowLink";
 import { byCategory, categories, type ProjectCategory } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -39,14 +40,34 @@ export default function WorkIndex({
         intro={intro}
         meta={[
           { label: "Discipline", value: meta.title },
-          { label: "Projects", value: String(items.length) },
+          { label: "Projects", value: items.length ? String(items.length) : "On request" },
           { label: "Detail", value: "Case studies" },
-          { label: "Status", value: "Adding work" },
+          { label: "Covering", value: meta.services.slice(0, 2).join(", ") },
         ]}
         back={{ href: "/#work", label: "All work" }}
       />
 
       <section className="canvas-ink bg-bg pb-section pt-[clamp(3rem,7vw,6rem)] text-fg">
+        {items.length === 0 && (
+          <div className="shell">
+            <Reveal>
+              <div className="border-y border-line py-[clamp(3rem,8vw,7rem)]">
+                <p className="display text-h3 max-w-[22ch]">
+                  Case studies for this work are being written.
+                </p>
+                <p className="text-body-lg mt-6 max-w-[46ch] text-muted">
+                  Happy to walk you through any of it in the meantime.
+                </p>
+                <div className="mt-10">
+                  <ArrowLink href="/#contact" size="lg">
+                    Get in touch
+                  </ArrowLink>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        )}
+
         <div className="shell grid gap-[clamp(4rem,9vw,9rem)] md:grid-cols-12 md:gap-x-8">
           {items.map((project, i) => {
             const c = composition[i % composition.length];
@@ -106,15 +127,6 @@ export default function WorkIndex({
           })}
         </div>
 
-        {items.some((p) => p.placeholder) && (
-          <div className="shell mt-[clamp(3rem,6vw,5rem)]">
-            <Reveal>
-              <p className="label text-muted">
-                Add projects in <span className="text-fg">data/projects.ts</span>
-              </p>
-            </Reveal>
-          </div>
-        )}
       </section>
 
       <NextUp label="Next" title={next.title} href={next.href} />

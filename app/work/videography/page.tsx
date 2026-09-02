@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/work/PageHero";
 import NextUp from "@/components/work/NextUp";
-import Reveal from "@/components/ui/Reveal";
 import FilmArchive from "@/components/work/FilmArchive";
 import { byCategory, categories, seriesFor } from "@/data/projects";
 
@@ -15,7 +14,6 @@ export default function VideographyPage() {
   const films = byCategory("videography");
   const meta = categories.videography;
   const series = seriesFor("videography");
-  const needsTitles = films.some((f) => /^(Real Estate|Vlog) \d+$/.test(f.title));
 
   return (
     <>
@@ -37,15 +35,6 @@ export default function VideographyPage() {
         <div className="shell">
           <FilmArchive films={films} series={series} />
 
-          {needsTitles && (
-            <Reveal>
-              <p className="label mt-[clamp(3rem,6vw,5rem)] text-muted">
-                Titles, years and descriptions live in{" "}
-                <span className="text-fg">data/projects.ts</span> — the order
-                above is the order in that file.
-              </p>
-            </Reveal>
-          )}
         </div>
       </section>
 

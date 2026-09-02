@@ -149,57 +149,69 @@ and the arrow keys move between films.
 Nothing costly loads up front: tiles paint from a JPEG, and no video is fetched
 until a pointer actually lands on one.
 
-### Posters
+### The pipeline
 
-`scripts/posters.mjs` grabs a frame from every film and writes it to
-`public/images/films/`. These **are** committed — they are small, and the tiles
-depend on them.
-
-```bash
-npm run dev                                   # in another terminal
-node scripts/posters.mjs                      # frame at 1.5s
-AT=4 ONLY=vlog-01 node scripts/posters.mjs    # retake one, later frame
-```
-
-Needs puppeteer (`npm i -D puppeteer`). Re-run after adding footage.
-
-### `scripts/faststart.py`
-
-Camera exports put the `moov` atom (the index) at the *end* of the file, so a
-browser has to download the whole clip before it can play or seek. This script
-moves it to the front — a byte-level remux, no re-encoding, no quality loss.
-It took metadata loading on these files from "download 34MB" to 24ms.
+Three steps turn a camera export into something a browser can serve. All three
+use tools already on macOS — no ffmpeg, no Homebrew.
 
 ```bash
-python3 scripts/faststart.py <folder> --out public/videos --rename
+# 1. Move the moov atom to the front so the file streams progressively.
+python3 scripts/faststart.py "<source folder>" --out public/videos --rename
+
+# 2. Compress to ~608x1080 at 1100kbps (about a quarter the size).
+./scripts/compress-all.sh 1080 1100 public/videos/web
+mv public/videos/web/*.mp4 public/videos/ && rmdir public/videos/web
+
+# 3. Grab a poster frame from each film (needs the dev server running).
+node scripts/posters.mjs
 ```
 
-Run it on any new footage before adding it.
+**`faststart.py`** — camera exports put the `moov` atom (the index) at the *end*
+of the file, so a browser has to download the whole clip before it can play or
+seek. This moves it to the front: a byte-level remux, no re-encoding, no quality
+loss. It took metadata loading from "download 34MB" to 24ms.
 
-### Getting the videos onto the live site
+**`compress.swift` / `compress-all.sh`** — transcodes with AVFoundation, which
+ships with macOS. The eighteen films went from 863MB to 250MB with no visible
+loss at the sizes they are displayed. Run one file directly to experiment:
 
-**The `.mp4` files are deliberately not committed.** They are 863MB of
-camera-quality exports — 30–80MB each. Committing them would bake that into the
-repo history permanently, and GitHub warns above 50MB per file.
+```bash
+swift scripts/compress.swift in.mp4 out.mp4 1080 1100   # longEdge, kbps
+```
 
-The posters mean the page looks right regardless, but hover previews and
-playback need the files. Pick one:
+**`posters.mjs`** — pulls a frame from each film through headless Chrome and
+writes it to `public/images/films/`. Needs puppeteer (`npm i -D puppeteer`).
 
-1. **Compress them**, if you want to keep them self-hosted. With ffmpeg
-   (`brew install ffmpeg`), roughly 8-10x smaller with no visible loss:
+```bash
+AT=4 ONLY=vlog-01 node scripts/posters.mjs   # retake one, later frame
+```
 
-   ```bash
-   for f in public/videos/*.mp4; do
-     ffmpeg -i "$f" -vf scale=1080:-2 -c:v libx264 -crf 26 -preset slow \
-       -c:a aac -b:a 128k -movflags +faststart "${f%.mp4}-web.mp4"
-   done
-   ```
+If a poster catches an awkward transition, either retake it as above or set
+`posterAt` on that entry in `data/projects.ts`.
 
-   Then drop `public/videos/*.mp4` from `.gitignore` and commit the `-web` files.
+### What is and isn't committed
 
-2. **Host them elsewhere** — Vimeo, YouTube, Cloudflare Stream or Mux — and
-   switch each entry over:
+The compressed films in `public/videos/*.mp4` **are** committed (250MB total,
+largest file 21MB) along with their posters, so the site works from a fresh
+clone and on any deploy. The camera-quality masters are not.
 
-   ```ts
-   video: { provider: "vimeo", id: "123456789", aspect: "9 / 16" },
-   ```
+If you would rather not carry the video in git, move the files to Vimeo,
+YouTube, Cloudflare Stream or Mux and change one line per film:
+
+```ts
+video: { provider: "vimeo", id: "123456789", aspect: "9 / 16" },
+```
+
+---
+
+## Before sharing the link
+
+A few switches exist so nothing unfinished is ever visible:
+
+- `data/sections.ts` — The Lab and Notes are off. Their pages 404 while off.
+- `contact.cvReady` in `data/site.ts` — `false` hides the CV link everywhere
+  rather than pointing at a missing PDF. Flip it once the file is in `/public`.
+- `site.portrait` — empty, so About runs as type only instead of showing an
+  empty frame. Set a path to bring the photo in.
+- Web and Creative Direction have no case studies yet, so they present
+  themselves and point at contact rather than showing empty entries.

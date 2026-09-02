@@ -64,10 +64,7 @@ export default async function NotePage({ params }: Params) {
                     This one is still being written.
                   </p>
                   <p className="text-micro mt-6 max-w-[46ch] text-muted">
-                    Add the body paragraphs for this note under{" "}
-                    <span className="text-fg">body</span> in{" "}
-                    <span className="text-fg">data/notes.ts</span> and it will
-                    appear here.
+                    Come back soon.
                   </p>
                 </div>
               </Reveal>

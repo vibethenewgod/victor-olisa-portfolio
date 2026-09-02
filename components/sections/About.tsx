@@ -3,6 +3,7 @@ import { sectionIndex } from "@/data/sections";
 import Reveal from "@/components/ui/Reveal";
 import TextReveal from "@/components/ui/TextReveal";
 import Plate from "@/components/ui/Plate";
+import { site } from "@/data/site";
 
 export default function About() {
   return (
@@ -20,21 +21,28 @@ export default function About() {
 
         <div className="mt-[clamp(3.5rem,8vw,7rem)] grid gap-12 md:grid-cols-12 md:gap-8">
           {/* Portrait — present, but never the loudest thing here. */}
-          <Reveal className="md:col-span-4" y={34}>
-            <div className="group">
-              <Plate
-                aspect="4 / 5"
-                label="Portrait"
-                sizes="(max-width: 768px) 100vw, 30vw"
-                /* Drop a photo at /public/images/victor.jpg and set src below. */
-                // src="/images/victor.jpg"
-                alt="Victor Olisa"
-              />
-              <p className="label mt-4 text-muted">Victor Olisa</p>
-            </div>
-          </Reveal>
+          {site.portrait && (
+            <Reveal className="md:col-span-4" y={34}>
+              <div className="group">
+                <Plate
+                  src={site.portrait}
+                  aspect="4 / 5"
+                  label="Portrait"
+                  sizes="(max-width: 768px) 100vw, 30vw"
+                  alt={site.name}
+                />
+                <p className="label mt-4 text-muted">{site.name}</p>
+              </div>
+            </Reveal>
+          )}
 
-          <div className="flex flex-col gap-[clamp(1.75rem,3vw,2.75rem)] md:col-span-7 md:col-start-6">
+          <div
+            className={
+              site.portrait
+                ? "flex flex-col gap-[clamp(1.75rem,3vw,2.75rem)] md:col-span-7 md:col-start-6"
+                : "flex flex-col gap-[clamp(1.75rem,3vw,2.75rem)] md:col-span-8"
+            }
+          >
             <Reveal delay={0.06}>
               <p className="text-body-lg text-muted">
                 I&rsquo;m naturally curious about how things work, how ideas are

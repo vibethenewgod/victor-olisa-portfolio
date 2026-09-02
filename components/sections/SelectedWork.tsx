@@ -105,11 +105,17 @@ function WorkBlock({ category }: { category: Exclude<ProjectCategory, "videograp
   const items = byCategory(category);
   const cover = items.find((p) => p.thumbnail)?.thumbnail;
 
+  // With no case studies published yet, the discipline still gets to state
+  // itself — it just points at a conversation instead of an empty index.
+  const hasWork = items.length > 0;
+  const href = hasWork ? meta.href : "/#contact";
+  const cta = hasWork ? meta.cta : "Available on request";
+
   return (
     <Link
-      href={meta.href}
+      href={href}
       className="group block cursor-pointer"
-      aria-label={`${meta.title} — ${meta.cta}`}
+      aria-label={`${meta.title} — ${cta}`}
     >
       <article>
         <BlockHead category={category} />
@@ -135,14 +141,16 @@ function WorkBlock({ category }: { category: Exclude<ProjectCategory, "videograp
                   ))}
                 </ul>
               </Reveal>
-              <Reveal delay={0.14}>
-                <span className="label text-muted">
-                  {items.length} {items.length === 1 ? "project" : "projects"}
-                </span>
-              </Reveal>
+              {hasWork && (
+                <Reveal delay={0.14}>
+                  <span className="label text-muted">
+                    {items.length} {items.length === 1 ? "project" : "projects"}
+                  </span>
+                </Reveal>
+              )}
               <Reveal delay={0.18}>
-                <ArrowLink href={meta.href} size="lg" interactive={false}>
-                  {meta.cta}
+                <ArrowLink href={href} size="lg" interactive={false}>
+                  {cta}
                 </ArrowLink>
               </Reveal>
             </div>
@@ -160,7 +168,7 @@ function WorkBlock({ category }: { category: Exclude<ProjectCategory, "videograp
               src={cover}
               alt={`${meta.title} preview`}
               aspect={aspect}
-              label={`${meta.title} — preview`}
+              label={meta.title}
               sizes="(max-width: 768px) 100vw, 58vw"
             />
           </Reveal>
