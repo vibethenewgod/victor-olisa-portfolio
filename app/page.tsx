@@ -9,10 +9,14 @@ import About from "@/components/sections/About";
 import Experience from "@/components/sections/Experience";
 import Notes from "@/components/sections/Notes";
 import Contact from "@/components/sections/Contact";
+import { isEnabled } from "@/data/sections";
 
 /**
- * The homepage runs as one continuous editorial sequence:
- * ink → paper → ink → paper → ink. Each inversion marks a change of subject.
+ * The homepage runs as one continuous editorial sequence, alternating between
+ * the ink and paper canvases so each inversion marks a change of subject.
+ *
+ * Which sections appear is controlled entirely by `data/sections.ts` — the
+ * numbering closes up on its own when one is switched off.
  */
 export default function HomePage() {
   return (
@@ -23,10 +27,10 @@ export default function HomePage() {
       <SelectedWork />
       <Collaborations />
       <Capabilities />
-      <Lab />
+      {isEnabled("lab") && <Lab />}
       <About />
       <Experience />
-      <Notes />
+      {isEnabled("notes") && <Notes />}
       <Contact />
     </>
   );

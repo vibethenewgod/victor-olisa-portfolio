@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Section, SectionHead } from "@/components/ui/Section";
+import { sectionIndex } from "@/data/sections";
 import Reveal from "@/components/ui/Reveal";
 import TextReveal from "@/components/ui/TextReveal";
 import Plate from "@/components/ui/Plate";
@@ -19,9 +20,7 @@ function WorkBlock({ category }: { category: ProjectCategory }) {
   const { flip, aspect } = layout[category];
   const items = byCategory(category);
   const cover = items.find((p) => p.thumbnail)?.thumbnail;
-  const services = Array.from(
-    new Set(items.flatMap((p) => p.services ?? []))
-  ).slice(0, 4);
+  const services = meta.services;
 
   return (
     <Link
@@ -112,7 +111,7 @@ export default function SelectedWork() {
   return (
     <Section id="work" canvas="ink">
       <SectionHead
-        index="04"
+        index={sectionIndex("work")}
         eyebrow="Selected Work"
         note="Organised by discipline, not by client"
       />

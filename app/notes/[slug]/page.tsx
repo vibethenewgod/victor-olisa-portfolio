@@ -4,10 +4,12 @@ import PageHero from "@/components/work/PageHero";
 import NextUp from "@/components/work/NextUp";
 import Reveal from "@/components/ui/Reveal";
 import { findNote, publishedNotes } from "@/data/notes";
+import { isEnabled } from "@/data/sections";
 
 type Params = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
+  if (!isEnabled("notes")) return [];
   return publishedNotes.map((n) => ({ slug: n.slug }));
 }
 
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function NotePage({ params }: Params) {
   const { slug } = await params;
+  if (!isEnabled("notes")) notFound();
   const note = findNote(slug);
   if (!note) notFound();
 

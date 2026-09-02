@@ -32,7 +32,13 @@ export default function Hero() {
       ref={ref}
       className="canvas-ink grain relative flex min-h-svh flex-col justify-between overflow-hidden bg-bg pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-[clamp(7rem,16vh,11rem)] text-fg"
     >
-      <motion.div style={{ y, opacity: fade }} className="flex flex-1 flex-col justify-between">
+      {/* On phones everything anchors to the bottom as one block, so the
+          opening reads as air then name, rather than a tall empty gap.
+          From tablet up the meta row returns to the top rule. */}
+      <motion.div
+        style={{ y, opacity: fade }}
+        className="flex flex-1 flex-col justify-end sm:justify-between"
+      >
         {/* Meta row */}
         <div className="shell">
           <motion.div
@@ -57,7 +63,7 @@ export default function Hero() {
         </div>
 
         {/* Name + statement */}
-        <div className="shell mt-[clamp(3rem,10vh,7rem)]">
+        <div className="shell mt-7 sm:mt-[clamp(3rem,10vh,7rem)]">
           <motion.h1
             initial="hidden"
             animate="visible"

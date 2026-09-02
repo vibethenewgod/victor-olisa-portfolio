@@ -4,6 +4,8 @@ import NextUp from "@/components/work/NextUp";
 import Reveal from "@/components/ui/Reveal";
 import LabGrid from "@/components/sections/LabGrid";
 import { lab } from "@/data/lab";
+import { isEnabled } from "@/data/sections";
+import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "The Lab",
@@ -12,6 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default function LabPage() {
+/* Hidden while the section is switched off in data/sections.ts, so the page
+   cannot be reached by URL either. */
+  if (!isEnabled("lab")) notFound();
+
   return (
     <>
       <PageHero

@@ -3,6 +3,7 @@ import Reveal from "@/components/ui/Reveal";
 import TextReveal from "@/components/ui/TextReveal";
 import MagneticButton from "@/components/ui/MagneticButton";
 import { contact, socials } from "@/data/site";
+import { sectionIndex } from "@/data/sections";
 
 /**
  * The closing statement. Two lines, one action, four ways to reach me.
@@ -15,7 +16,7 @@ export default function Contact() {
         <Reveal>
           <div className="hairline" />
           <p className="label pt-5 text-muted">
-            <span className="tabular-nums">11</span>
+            <span className="tabular-nums">{sectionIndex("contact")}</span>
             <span className="mx-2 opacity-40">/</span>
             Contact
           </p>

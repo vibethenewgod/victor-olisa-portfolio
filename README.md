@@ -17,9 +17,10 @@ open a component to change what the site says.
 
 | File | Controls |
 | --- | --- |
-| `data/site.ts` | Your name, roles, the hero statement, **email, LinkedIn, Instagram, CV path**, and the nav |
+| `data/site.ts` | Your name, roles, the hero statement, **email, phone, Instagram, CV path**, and the nav |
 | `data/projects.ts` | Every project — videography, web and creative direction |
 | `data/collaborations.ts` | Brands, companies and projects you've worked with |
+| `data/sections.ts` | **Which homepage sections are switched on** |
 | `data/capabilities.ts` | The four capability groups |
 | `data/lab.ts` | Lab experiments |
 | `data/experience.ts` | Roles and dates |
@@ -27,7 +28,7 @@ open a component to change what the site says.
 
 ### First things to replace
 
-1. `data/site.ts` — `contact.email`, the LinkedIn and Instagram URLs, and `site.url`.
+1. `data/site.ts` — `contact.cv` (drop the PDF into `/public`) and `site.url` (the live domain).
 2. Drop your CV at `public/victor-olisa-cv.pdf` (or change `contact.cv`).
 3. `data/experience.ts` — verify the first entry and add the rest.
 4. Replace every entry marked `placeholder: true` with real work, then delete the flag.
@@ -108,3 +109,22 @@ to headings globally.
 /lab                          filterable experiments
 /notes                        notes index → /notes/[slug]
 ```
+
+---
+
+## Showing and hiding sections
+
+`data/sections.ts` holds one switch per homepage section:
+
+```ts
+{ id: "lab", label: "The Lab", enabled: false },
+```
+
+Flipping `enabled` does three things at once: the section leaves the page, its
+link leaves the nav and footer, and **the numbering of every later section closes
+up** so the index never shows a gap. `/lab` and `/notes` also stop resolving as
+URLs while their section is off, so nothing half-finished is reachable.
+
+The Lab and Notes are currently **off**. Turn either back on by setting
+`enabled: true` — the content already waiting in `data/lab.ts` and
+`data/notes.ts` will appear.

@@ -1,7 +1,6 @@
 /* -------------------------------------------------------------------------
    EXPERIENCE — concise, not a résumé.
-   NOTE: the first entry uses the role/company/date given in the brief.
-   Verify it and add the rest; nothing else here is assumed.
+   Roles marked `placeholder` still need a title and a description.
    ------------------------------------------------------------------------- */
 
 export interface ExperienceItem {
@@ -21,16 +20,9 @@ export const experience: ExperienceItem[] = [
     description: "Add a line or two on what you own here.",
   },
   {
-    role: "Role",
-    company: "Company",
-    date: "Year — Year",
-    description: "Add a line or two on what you owned here.",
-    placeholder: true,
-  },
-  {
-    role: "Role",
-    company: "Company",
-    date: "Year — Year",
+    role: "Add your role",
+    company: "WADN Africa — We Are Design Nation Africa",
+    date: "2023 — 2024",
     description: "Add a line or two on what you owned here.",
     placeholder: true,
   },

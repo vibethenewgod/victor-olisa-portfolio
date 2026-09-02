@@ -4,6 +4,8 @@ import PageHero from "@/components/work/PageHero";
 import NextUp from "@/components/work/NextUp";
 import Reveal from "@/components/ui/Reveal";
 import { publishedNotes } from "@/data/notes";
+import { isEnabled } from "@/data/sections";
+import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Notes",
@@ -12,6 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default function NotesPage() {
+/* Hidden while the section is switched off in data/sections.ts, so the page
+   cannot be reached by URL either. */
+  if (!isEnabled("notes")) notFound();
+
   return (
     <>
       <PageHero

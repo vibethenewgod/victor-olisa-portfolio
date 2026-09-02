@@ -1,12 +1,14 @@
 /* -------------------------------------------------------------------------
-   COLLABORATIONS — brands, companies and projects.
-   These are empty shells: replace `name` / `industry` / `role` / `year`
-   with real organisations only. Nothing here is invented.
-   Add `logo: "/images/logos/name.svg"` to show a logo instead of a name.
+   COLLABORATIONS — brands, companies and projects worked with.
+
+   Only names and locations are recorded here, because that is what has been
+   confirmed. Add `role`, `year`, `href` or `logo` to any row as those get
+   confirmed and the extra columns fill themselves in.
    ------------------------------------------------------------------------- */
 
 export interface Collaboration {
   name: string;
+  location?: string;
   industry?: string;
   role?: string;
   year?: string;
@@ -16,13 +18,14 @@ export interface Collaboration {
 }
 
 export const collaborations: Collaboration[] = [
-  { name: "Company name", industry: "Industry", role: "Role", year: "Year", placeholder: true },
-  { name: "Company name", industry: "Industry", role: "Role", year: "Year", placeholder: true },
-  { name: "Project name", industry: "Industry", role: "Role", year: "Year", placeholder: true },
-  { name: "Company name", industry: "Industry", role: "Role", year: "Year", placeholder: true },
-  { name: "Brand name", industry: "Industry", role: "Role", year: "Year", placeholder: true },
-  { name: "Project name", industry: "Industry", role: "Role", year: "Year", placeholder: true },
+  { name: "Poly Property Limited", location: "Nigeria" },
+  { name: "Zions Chamber", location: "Nigeria" },
+  { name: "Nexxgentech Conference", location: "Nigeria" },
+  { name: "Genimpact", location: "United Kingdom" },
+  { name: "WADN", location: "United Kingdom" },
+  { name: "Tomi Law Office", location: "Canada" },
+  { name: "E4 Healthcare", location: "Russia" },
 ];
 
-/* Sectors worked in — stated in the About/What I Do copy, kept editable here. */
+/* Sectors worked in — referenced in the What I Do copy, kept editable here. */
 export const sectors = ["Real Estate", "Technology", "Events", "Personal Brands"];

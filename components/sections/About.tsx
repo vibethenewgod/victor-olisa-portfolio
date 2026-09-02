@@ -1,4 +1,5 @@
 import { Section, SectionHead } from "@/components/ui/Section";
+import { sectionIndex } from "@/data/sections";
 import Reveal from "@/components/ui/Reveal";
 import TextReveal from "@/components/ui/TextReveal";
 import Plate from "@/components/ui/Plate";
@@ -6,7 +7,7 @@ import Plate from "@/components/ui/Plate";
 export default function About() {
   return (
     <Section id="about" canvas="paper">
-      <SectionHead index="08" eyebrow="About Me" note="The short version" />
+      <SectionHead index={sectionIndex("about")} eyebrow="About Me" note="The short version" />
 
       <div className="shell mt-[clamp(3rem,7vw,6rem)]">
         {/* The line the whole section hangs on. */}
@@ -53,8 +54,8 @@ export default function About() {
             <Reveal delay={0.14}>
               <div className="mt-4 grid grid-cols-2 gap-8 border-t border-line pt-8 sm:grid-cols-3">
                 <div>
-                  <p className="label text-muted">Based in</p>
-                  <p className="text-micro mt-3">Add location</p>
+                  <p className="label text-muted">Availability</p>
+                  <p className="text-micro mt-3">Available to travel anywhere</p>
                 </div>
                 <div>
                   <p className="label text-muted">Working across</p>

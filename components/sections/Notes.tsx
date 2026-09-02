@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Section, SectionHead } from "@/components/ui/Section";
+import { sectionIndex } from "@/data/sections";
 import Reveal from "@/components/ui/Reveal";
 import ArrowLink from "@/components/ui/ArrowLink";
 import { publishedNotes } from "@/data/notes";
@@ -8,7 +9,7 @@ export default function Notes() {
   return (
     <Section id="notes" canvas="paper">
       <SectionHead
-        index="10"
+        index={sectionIndex("notes")}
         eyebrow="Notes"
         title="Thoughts, observations and things I’m figuring out."
         note="Written slowly, published quietly"

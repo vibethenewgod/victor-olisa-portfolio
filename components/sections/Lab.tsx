@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Section, SectionHead } from "@/components/ui/Section";
+import { sectionIndex } from "@/data/sections";
 import Reveal from "@/components/ui/Reveal";
 import ArrowLink from "@/components/ui/ArrowLink";
 import { lab, labCategories } from "@/data/lab";
@@ -13,7 +14,7 @@ export default function Lab() {
   return (
     <Section id="lab" canvas="ink">
       <SectionHead
-        index="07"
+        index={sectionIndex("lab")}
         eyebrow="The Lab"
         title="Experiments, ideas and things I’m building just because I can."
         note="Unfinished on purpose"

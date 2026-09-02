@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Section, SectionHead } from "@/components/ui/Section";
+import { sectionIndex } from "@/data/sections";
 import Reveal from "@/components/ui/Reveal";
 import { collaborations } from "@/data/collaborations";
 import { cn } from "@/lib/utils";
@@ -14,7 +15,7 @@ export default function Collaborations() {
   return (
     <Section id="collaborations" canvas="ink">
       <SectionHead
-        index="05"
+        index={sectionIndex("collaborations")}
         eyebrow="Selected Collaborations"
         title="Brands, companies & projects."
         note="Some of the people and projects I’ve helped bring to life"
@@ -40,7 +41,7 @@ export default function Collaborations() {
                   {pad(i)}
                 </span>
 
-                <span className="relative z-10 flex min-w-0 flex-1 items-baseline gap-5 transition-colors duration-300 group-hover:text-bg">
+                <span className="relative z-10 flex min-w-0 items-baseline gap-5 transition-colors duration-300 group-hover:text-bg">
                   {c.logo ? (
                     <Image
                       src={c.logo}
@@ -50,19 +51,28 @@ export default function Collaborations() {
                       className="h-7 w-auto object-contain sm:h-9"
                     />
                   ) : (
-                    <span className="display truncate text-h3">{c.name}</span>
+                    <span className="display text-h3">{c.name}</span>
                   )}
                 </span>
 
-                <span className="label relative z-10 hidden shrink-0 text-muted transition-colors duration-300 group-hover:text-bg md:block md:w-40">
-                  {c.industry}
+                {c.industry && (
+                  <span className="label relative z-10 hidden shrink-0 text-muted transition-colors duration-300 group-hover:text-bg lg:block lg:w-44">
+                    {c.industry}
+                  </span>
+                )}
+                {c.role && (
+                  <span className="label relative z-10 hidden shrink-0 text-muted transition-colors duration-300 group-hover:text-bg lg:block lg:w-40">
+                    {c.role}
+                  </span>
+                )}
+                <span className="label relative z-10 ml-auto shrink-0 self-center pl-4 text-right text-muted transition-colors duration-300 group-hover:text-bg">
+                  {c.location}
                 </span>
-                <span className="label relative z-10 hidden shrink-0 text-muted transition-colors duration-300 group-hover:text-bg lg:block lg:w-44">
-                  {c.role}
-                </span>
-                <span className="label relative z-10 shrink-0 text-muted tabular-nums transition-colors duration-300 group-hover:text-bg">
-                  {c.year}
-                </span>
+                {c.year && (
+                  <span className="label relative z-10 shrink-0 text-muted tabular-nums transition-colors duration-300 group-hover:text-bg">
+                    {c.year}
+                  </span>
+                )}
               </div>
             );
 

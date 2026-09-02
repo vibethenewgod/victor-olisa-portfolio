@@ -51,7 +51,15 @@ export interface Project {
 
 export const categories: Record<
   ProjectCategory,
-  { index: string; title: string; blurb: string; cta: string; href: string }
+  {
+    index: string;
+    title: string;
+    blurb: string;
+    cta: string;
+    href: string;
+    /** What the discipline covers — shown as metadata on the work block. */
+    services: string[];
+  }
 > = {
   videography: {
     index: "01",
@@ -59,6 +67,7 @@ export const categories: Record<
     blurb: "Selected moving image work.",
     cta: "Explore videos",
     href: "/work/videography",
+    services: ["Direction", "Scriptwriting", "Camera", "Drone Flight", "Editing"],
   },
   web: {
     index: "02",
@@ -66,6 +75,7 @@ export const categories: Record<
     blurb: "Digital experiences I’ve designed and built.",
     cta: "Explore web projects",
     href: "/work/web",
+    services: ["Web Design", "Web Development", "UI Design", "Digital Experiences"],
   },
   "creative-direction": {
     index: "03",
@@ -73,6 +83,12 @@ export const categories: Record<
     blurb: "Ideas, campaigns and visual direction.",
     cta: "Explore creative work",
     href: "/work/creative-direction",
+    services: [
+      "Creative Direction",
+      "Brand Management",
+      "Campaign Direction",
+      "Visual Direction",
+    ],
   },
 };
 
@@ -84,7 +100,7 @@ export const projects: Project[] = [
     category: "videography",
     year: "—",
     description: "Add a short line about this piece.",
-    services: ["Direction", "Camera", "Edit"],
+    services: ["Direction", "Camera", "Editing"],
     video: { provider: "youtube", id: "", aspect: "16 / 9" },
     featured: true,
     placeholder: true,
@@ -95,7 +111,7 @@ export const projects: Project[] = [
     category: "videography",
     year: "—",
     description: "Add a short line about this piece.",
-    services: ["Direction", "Edit"],
+    services: ["Direction", "Scriptwriting"],
     video: { provider: "youtube", id: "", aspect: "16 / 9" },
     featured: true,
     placeholder: true,
@@ -106,7 +122,7 @@ export const projects: Project[] = [
     category: "videography",
     year: "—",
     description: "Add a short line about this piece.",
-    services: ["Camera", "Colour"],
+    services: ["Camera", "Drone Flight"],
     video: { provider: "youtube", id: "", aspect: "9 / 16" },
     placeholder: true,
   },
@@ -126,7 +142,7 @@ export const projects: Project[] = [
     category: "videography",
     year: "—",
     description: "Add a short line about this piece.",
-    services: ["Edit"],
+    services: ["Editing"],
     video: { provider: "youtube", id: "", aspect: "16 / 9" },
     placeholder: true,
   },

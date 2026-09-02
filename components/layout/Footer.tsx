@@ -18,13 +18,15 @@ export default function Footer() {
           <nav className="md:col-span-3" aria-label="Footer">
             <p className="label text-muted">Navigate</p>
             <ul className="mt-6 flex flex-col gap-3">
-              {nav.slice(0, 5).map((item) => (
-                <li key={item.label}>
-                  <Link href={item.href} className="link-underline text-micro">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+              {nav
+                .filter((item) => !("external" in item && item.external))
+                .map((item) => (
+                  <li key={item.label}>
+                    <Link href={item.href} className="link-underline text-micro">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </nav>
 

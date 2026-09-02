@@ -1,4 +1,5 @@
 import { Section, SectionHead } from "@/components/ui/Section";
+import { sectionIndex } from "@/data/sections";
 import Reveal from "@/components/ui/Reveal";
 import { experience } from "@/data/experience";
 import { cn } from "@/lib/utils";
@@ -6,7 +7,7 @@ import { cn } from "@/lib/utils";
 export default function Experience() {
   return (
     <Section id="experience" canvas="paper" size="sm">
-      <SectionHead index="09" eyebrow="Experience" note="Kept short on purpose" />
+      <SectionHead index={sectionIndex("experience")} eyebrow="Experience" note="Kept short on purpose" />
 
       <div className="shell mt-[clamp(3rem,6vw,5rem)]">
         <ol>

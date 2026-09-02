@@ -1,4 +1,5 @@
 import { Section, SectionHead } from "@/components/ui/Section";
+import { sectionIndex } from "@/data/sections";
 import Reveal from "@/components/ui/Reveal";
 import { capabilities } from "@/data/capabilities";
 
@@ -10,7 +11,7 @@ export default function Capabilities() {
   return (
     <Section id="capabilities" canvas="paper">
       <SectionHead
-        index="06"
+        index={sectionIndex("capabilities")}
         eyebrow="Capabilities"
         title="What I bring to a project."
         note="Four disciplines that keep overlapping"
