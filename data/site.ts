@@ -14,10 +14,11 @@ export const site = {
     "Victor Olisa is a creative director and digital creative working across creative direction, marketing, content, videography, web design and digital experiences.",
   url: "https://victorolisa.com", // TODO: replace with the live domain
   /**
-   * Photo for the About section, e.g. "/images/victor.jpg". While it is empty
-   * the section runs as type only rather than showing an empty frame.
+   * Photo for the About section and the social share card. Checked against the
+   * filesystem at build time, so until the file exists both simply run as type
+   * only — there is no flag to remember to flip.
    */
-  portrait: "",
+  portrait: "/images/victor.jpg",
 } as const;
 
 export const contact = {

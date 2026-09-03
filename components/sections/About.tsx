@@ -4,8 +4,11 @@ import Reveal from "@/components/ui/Reveal";
 import TextReveal from "@/components/ui/TextReveal";
 import Plate from "@/components/ui/Plate";
 import { site } from "@/data/site";
+import { publicAsset } from "@/lib/assets";
 
 export default function About() {
+  const portrait = publicAsset(site.portrait);
+
   return (
     <Section id="about" canvas="paper">
       <SectionHead index={sectionIndex("about")} eyebrow="About Me" note="The short version" />
@@ -21,11 +24,11 @@ export default function About() {
 
         <div className="mt-[clamp(3.5rem,8vw,7rem)] grid gap-12 md:grid-cols-12 md:gap-8">
           {/* Portrait — present, but never the loudest thing here. */}
-          {site.portrait && (
+          {portrait && (
             <Reveal className="md:col-span-4" y={34}>
               <div className="group">
                 <Plate
-                  src={site.portrait}
+                  src={portrait}
                   aspect="4 / 5"
                   label="Portrait"
                   sizes="(max-width: 768px) 100vw, 30vw"
@@ -38,7 +41,7 @@ export default function About() {
 
           <div
             className={
-              site.portrait
+              portrait
                 ? "flex flex-col gap-[clamp(1.75rem,3vw,2.75rem)] md:col-span-7 md:col-start-6"
                 : "flex flex-col gap-[clamp(1.75rem,3vw,2.75rem)] md:col-span-8"
             }
