@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/work/PageHero";
 import NextUp from "@/components/work/NextUp";
-import Reveal from "@/components/ui/Reveal";
 import LabGrid from "@/components/sections/LabGrid";
 import { lab } from "@/data/lab";
 import { isEnabled } from "@/data/sections";

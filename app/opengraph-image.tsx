@@ -109,7 +109,6 @@ export default function OpengraphImage() {
         {/* Photo */}
         {portrait ? (
           <div style={{ display: "flex", width: 430, height: "100%" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={portrait}
               alt=""

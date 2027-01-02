@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/layout/SmoothScroll";
@@ -9,17 +9,18 @@ import { site } from "@/data/site";
 import "./globals.css";
 
 /* One voice for everything, one voice for the machine-set details. */
-const archivo = Archivo({
-  subsets: ["latin"],
+const archivo = localFont({
+  src: "../node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2",
   display: "swap",
   variable: "--font-archivo",
+  weight: "100 900",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrains = localFont({
+  src: "../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
   display: "swap",
-  weight: ["400", "500"],
   variable: "--font-mono-jb",
+  weight: "100 800",
 });
 
 export const metadata: Metadata = {

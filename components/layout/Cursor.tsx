@@ -8,7 +8,6 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
  * Desktop, fine-pointer, non-reduced-motion only.
  */
 export default function Cursor() {
-  const [enabled, setEnabled] = useState(false);
   const [active, setActive] = useState(false);
   const [visible, setVisible] = useState(false);
 
@@ -21,7 +20,6 @@ export default function Cursor() {
     const fine = window.matchMedia("(pointer: fine)").matches;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!fine || reduced) return;
-    setEnabled(true);
 
     const move = (e: MouseEvent) => {
       x.set(e.clientX);
@@ -47,8 +45,6 @@ export default function Cursor() {
       document.removeEventListener("mouseleave", leave);
     };
   }, [x, y]);
-
-  if (!enabled) return null;
 
   return (
     <motion.div
